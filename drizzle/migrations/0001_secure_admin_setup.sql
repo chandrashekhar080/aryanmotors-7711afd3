@@ -1,0 +1,2 @@
+drop trigger if exists on_auth_user_created_admin on auth.users;
+create or replace function public.assign_first_admin() returns trigger language plpgsql security definer set search_path = public as $$ begin return new; end $$;

@@ -1,3 +1,4 @@
+import { imageUrl } from "./media";
 export type Kind = "tractor" | "implement" | "part" | "service" | "finance";
 
 export type Product = {
@@ -163,12 +164,14 @@ const financeList = build("finance", financeSeeds, "Finance", (s) => ({
   warranty: "Terms as per finance partner.",
 }));
 
+const withMedia = (items: Product[]) => items.map((p) => ({ ...p, images: p.images.map(imageUrl) }));
+
 export const catalog: Record<Kind, Product[]> = {
-  tractor: tractors,
-  implement: implementsList,
-  part: partsList,
-  service: servicesList,
-  finance: financeList,
+  tractor: withMedia(tractors),
+  implement: withMedia(implementsList),
+  part: withMedia(partsList),
+  service: withMedia(servicesList),
+  finance: withMedia(financeList),
 };
 
 export const findProduct = (kind: Kind, id: string) => catalog[kind].find((p) => p.id === id);

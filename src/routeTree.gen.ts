@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BranchesRouteImport } from './routes/branches'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as ImplementsRouteImport } from './routes/implements'
+import { Route as JdffinanceRouteImport } from './routes/jdffinance'
+import { Route as PartsRouteImport } from './routes/parts'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TractorsRouteImport } from './routes/tractors'
+import { Route as ImplementsDetailsIdRouteImport } from './routes/implements-details.$id'
+import { Route as JdffinanceDetailsIdRouteImport } from './routes/jdffinance-details.$id'
+import { Route as PartsDetailsIdRouteImport } from './routes/parts-details.$id'
+import { Route as ServiceDetailsIdRouteImport } from './routes/service-details.$id'
+import { Route as TractorDetailsIdRouteImport } from './routes/tractor-details.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BranchesRoute = BranchesRouteImport.update({
+  id: '/branches',
+  path: '/branches',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImplementsRoute = ImplementsRouteImport.update({
+  id: '/implements',
+  path: '/implements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JdffinanceRoute = JdffinanceRouteImport.update({
+  id: '/jdffinance',
+  path: '/jdffinance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartsRoute = PartsRouteImport.update({
+  id: '/parts',
+  path: '/parts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TractorsRoute = TractorsRouteImport.update({
+  id: '/tractors',
+  path: '/tractors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImplementsDetailsIdRoute = ImplementsDetailsIdRouteImport.update({
+  id: '/implements-details/$id',
+  path: '/implements-details/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JdffinanceDetailsIdRoute = JdffinanceDetailsIdRouteImport.update({
+  id: '/jdffinance-details/$id',
+  path: '/jdffinance-details/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartsDetailsIdRoute = PartsDetailsIdRouteImport.update({
+  id: '/parts-details/$id',
+  path: '/parts-details/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceDetailsIdRoute = ServiceDetailsIdRouteImport.update({
+  id: '/service-details/$id',
+  path: '/service-details/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TractorDetailsIdRoute = TractorDetailsIdRouteImport.update({
+  id: '/tractor-details/$id',
+  path: '/tractor-details/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/branches': typeof BranchesRoute
+  '/cart': typeof CartRoute
+  '/implements': typeof ImplementsRoute
+  '/jdffinance': typeof JdffinanceRoute
+  '/parts': typeof PartsRoute
+  '/services': typeof ServicesRoute
+  '/tractors': typeof TractorsRoute
+  '/implements-details/$id': typeof ImplementsDetailsIdRoute
+  '/jdffinance-details/$id': typeof JdffinanceDetailsIdRoute
+  '/parts-details/$id': typeof PartsDetailsIdRoute
+  '/service-details/$id': typeof ServiceDetailsIdRoute
+  '/tractor-details/$id': typeof TractorDetailsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/branches': typeof BranchesRoute
+  '/cart': typeof CartRoute
+  '/implements': typeof ImplementsRoute
+  '/jdffinance': typeof JdffinanceRoute
+  '/parts': typeof PartsRoute
+  '/services': typeof ServicesRoute
+  '/tractors': typeof TractorsRoute
+  '/implements-details/$id': typeof ImplementsDetailsIdRoute
+  '/jdffinance-details/$id': typeof JdffinanceDetailsIdRoute
+  '/parts-details/$id': typeof PartsDetailsIdRoute
+  '/service-details/$id': typeof ServiceDetailsIdRoute
+  '/tractor-details/$id': typeof TractorDetailsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/branches': typeof BranchesRoute
+  '/cart': typeof CartRoute
+  '/implements': typeof ImplementsRoute
+  '/jdffinance': typeof JdffinanceRoute
+  '/parts': typeof PartsRoute
+  '/services': typeof ServicesRoute
+  '/tractors': typeof TractorsRoute
+  '/implements-details/$id': typeof ImplementsDetailsIdRoute
+  '/jdffinance-details/$id': typeof JdffinanceDetailsIdRoute
+  '/parts-details/$id': typeof PartsDetailsIdRoute
+  '/service-details/$id': typeof ServiceDetailsIdRoute
+  '/tractor-details/$id': typeof TractorDetailsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/branches'
+    | '/cart'
+    | '/implements'
+    | '/jdffinance'
+    | '/parts'
+    | '/services'
+    | '/tractors'
+    | '/implements-details/$id'
+    | '/jdffinance-details/$id'
+    | '/parts-details/$id'
+    | '/service-details/$id'
+    | '/tractor-details/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/branches'
+    | '/cart'
+    | '/implements'
+    | '/jdffinance'
+    | '/parts'
+    | '/services'
+    | '/tractors'
+    | '/implements-details/$id'
+    | '/jdffinance-details/$id'
+    | '/parts-details/$id'
+    | '/service-details/$id'
+    | '/tractor-details/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/branches'
+    | '/cart'
+    | '/implements'
+    | '/jdffinance'
+    | '/parts'
+    | '/services'
+    | '/tractors'
+    | '/implements-details/$id'
+    | '/jdffinance-details/$id'
+    | '/parts-details/$id'
+    | '/service-details/$id'
+    | '/tractor-details/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  BranchesRoute: typeof BranchesRoute
+  CartRoute: typeof CartRoute
+  ImplementsRoute: typeof ImplementsRoute
+  JdffinanceRoute: typeof JdffinanceRoute
+  PartsRoute: typeof PartsRoute
+  ServicesRoute: typeof ServicesRoute
+  TractorsRoute: typeof TractorsRoute
+  ImplementsDetailsIdRoute: typeof ImplementsDetailsIdRoute
+  JdffinanceDetailsIdRoute: typeof JdffinanceDetailsIdRoute
+  PartsDetailsIdRoute: typeof PartsDetailsIdRoute
+  ServiceDetailsIdRoute: typeof ServiceDetailsIdRoute
+  TractorDetailsIdRoute: typeof TractorDetailsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/branches': {
+      id: '/branches'
+      path: '/branches'
+      fullPath: '/branches'
+      preLoaderRoute: typeof BranchesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/implements': {
+      id: '/implements'
+      path: '/implements'
+      fullPath: '/implements'
+      preLoaderRoute: typeof ImplementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jdffinance': {
+      id: '/jdffinance'
+      path: '/jdffinance'
+      fullPath: '/jdffinance'
+      preLoaderRoute: typeof JdffinanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parts': {
+      id: '/parts'
+      path: '/parts'
+      fullPath: '/parts'
+      preLoaderRoute: typeof PartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tractors': {
+      id: '/tractors'
+      path: '/tractors'
+      fullPath: '/tractors'
+      preLoaderRoute: typeof TractorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/implements-details/$id': {
+      id: '/implements-details/$id'
+      path: '/implements-details/$id'
+      fullPath: '/implements-details/$id'
+      preLoaderRoute: typeof ImplementsDetailsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jdffinance-details/$id': {
+      id: '/jdffinance-details/$id'
+      path: '/jdffinance-details/$id'
+      fullPath: '/jdffinance-details/$id'
+      preLoaderRoute: typeof JdffinanceDetailsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parts-details/$id': {
+      id: '/parts-details/$id'
+      path: '/parts-details/$id'
+      fullPath: '/parts-details/$id'
+      preLoaderRoute: typeof PartsDetailsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-details/$id': {
+      id: '/service-details/$id'
+      path: '/service-details/$id'
+      fullPath: '/service-details/$id'
+      preLoaderRoute: typeof ServiceDetailsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tractor-details/$id': {
+      id: '/tractor-details/$id'
+      path: '/tractor-details/$id'
+      fullPath: '/tractor-details/$id'
+      preLoaderRoute: typeof TractorDetailsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  BranchesRoute: BranchesRoute,
+  CartRoute: CartRoute,
+  ImplementsRoute: ImplementsRoute,
+  JdffinanceRoute: JdffinanceRoute,
+  PartsRoute: PartsRoute,
+  ServicesRoute: ServicesRoute,
+  TractorsRoute: TractorsRoute,
+  ImplementsDetailsIdRoute: ImplementsDetailsIdRoute,
+  JdffinanceDetailsIdRoute: JdffinanceDetailsIdRoute,
+  PartsDetailsIdRoute: PartsDetailsIdRoute,
+  ServiceDetailsIdRoute: ServiceDetailsIdRoute,
+  TractorDetailsIdRoute: TractorDetailsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

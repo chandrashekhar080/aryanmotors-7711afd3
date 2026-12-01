@@ -1,3 +1,4 @@
+import { imageUrl } from "@/lib/media";
 import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingCart, X } from "lucide-react";
 import { useState } from "react";
@@ -21,7 +22,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
         <Link to="/" className="flex shrink-0 items-center gap-2">
-          <img src="/img/aryan-logo.png" alt="Aryan Motors logo" className="h-11 w-auto" />
+          <img src={imageUrl("/img/aryan-logo.png")} alt="Aryan Motors logo" className="h-11 w-auto" />
           <span className="hidden font-display text-xl font-bold leading-none text-deep sm:block">Aryan Motors<br /><span className="text-xs font-semibold tracking-widest text-primary">JOHN DEERE DEALER</span></span>
         </Link>
         <nav className="ml-auto hidden items-center gap-1 lg:flex">

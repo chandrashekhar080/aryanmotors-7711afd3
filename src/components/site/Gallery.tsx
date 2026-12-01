@@ -1,3 +1,4 @@
+import { imageUrl } from "@/lib/media";
 import { Instagram, Play } from "lucide-react";
 
 const posts = [
@@ -18,7 +19,7 @@ export function Gallery() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {posts.map((p, n) => (
           <a key={n} href={IG} target="_blank" rel="noreferrer" className="group relative aspect-square overflow-hidden rounded-xl bg-muted">
-            <img src={p.src} alt="Aryan Motors Instagram post" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
+            <img src={imageUrl(p.src)} alt="Aryan Motors Instagram post" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
             {p.reel && <Play className="absolute right-2 top-2 size-6 fill-background text-background" />}
           </a>
         ))}
