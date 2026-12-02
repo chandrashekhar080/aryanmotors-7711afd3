@@ -37,8 +37,8 @@ export function Hero() {
               <Link to="/parts" className="rounded-lg border border-deep-foreground/40 px-5 py-3 font-semibold hover:bg-deep-foreground/10">Order spare parts</Link>
             </div>
           </div>
-          <Button variant="ghost" size="icon" aria-label="Previous slide" onClick={() => go(-1)} className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-deep-foreground/15 p-2 text-deep-foreground hover:bg-deep-foreground/30"><ChevronLeft /></Button>
-          <Button variant="ghost" size="icon" aria-label="Next slide" onClick={() => go(1)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-deep-foreground/15 p-2 text-deep-foreground hover:bg-deep-foreground/30"><ChevronRight /></Button>
+          <Button variant="ghost" size="icon" aria-label="Previous slide" onClick={() => go(-1)} className="absolute bottom-3 left-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2 rounded-full bg-deep-foreground/15 p-2 text-deep-foreground hover:bg-deep-foreground/30"><ChevronLeft /></Button>
+          <Button variant="ghost" size="icon" aria-label="Next slide" onClick={() => go(1)} className="absolute bottom-3 right-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2 rounded-full bg-deep-foreground/15 p-2 text-deep-foreground hover:bg-deep-foreground/30"><ChevronRight /></Button>
           <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
             {slides.map((sl, n) => <Button variant="ghost" size="icon" key={sl.src} aria-label={`Slide ${n + 1}`} onClick={() => setI(n)} className={`h-2 rounded-full transition-all ${n === i ? "w-8 bg-secondary" : "w-2 bg-deep-foreground/50"}`} />)}
           </div>

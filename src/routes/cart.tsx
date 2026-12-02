@@ -25,10 +25,10 @@ function Cart() {
       ) : (
         <div className="space-y-4">
           {items.map((i) => (
-            <div key={i.kind + i.id} className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-4 rounded-xl border bg-card p-3">
+            <div key={i.kind + i.id} className="grid grid-cols-[64px_minmax(0,1fr)] sm:grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-4 rounded-xl border bg-card p-3">
               <img src={i.image} alt={i.name} className="size-16 rounded-lg object-cover" />
               <div className="min-w-0"><p className="truncate font-semibold">{i.name}</p><p className="text-sm text-muted-foreground">{i.price ? formatINR(i.price) : "Ask for price"}</p></div>
-              <div className="flex items-center gap-2">
+              <div className="col-span-2 flex items-center justify-end gap-2 sm:col-span-1">
                 <Input type="number" min={1} value={i.qty} onChange={(e) => setQty(i.kind, i.id, Number(e.target.value))} className="w-16" aria-label={`Quantity of ${i.name}`} />
                 <Button size="icon" variant="ghost" aria-label={`Remove ${i.name}`} onClick={() => remove(i.kind, i.id)}><Trash2 /></Button>
               </div>

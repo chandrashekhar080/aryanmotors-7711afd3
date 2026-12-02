@@ -1,11 +1,15 @@
 import { imageUrl } from "@/lib/media";
 import { Link } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
-import { firms } from "@/lib/branches";
+import { firms as defaultFirms } from "@/lib/branches";
+import { useQuery } from "@tanstack/react-query";
+import { websiteQuery, resolveContent } from "@/lib/content";
 import { navLinks } from "./Header";
 import { SocialRow, dealerSocial, devSocial } from "./Social";
 
 export function Footer() {
+  const { data } = useQuery(websiteQuery);
+  const firms = data ? resolveContent(data.content).branches.firms : defaultFirms;
   return (
     <footer className="mt-10 bg-deep text-deep-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
@@ -26,7 +30,7 @@ export function Footer() {
           <div key={f.name}>
             <h3 className="mb-3 text-lg font-bold text-secondary">{f.name}</h3>
             <ul className="grid gap-2 text-sm opacity-80">
-              {f.branches.map((b) => <li key={b.city}><strong>{b.city}</strong> — {b.manager.phone}</li>)}
+              {f.branches.map((b) => <li key={b.city}><strong>{b.city}</strong> — {b.phone || b.manager.phone}</li>)}
             </ul>
           </div>
         ))}
@@ -37,7 +41,7 @@ export function Footer() {
         </p>
         <div className="mx-auto grid max-w-7xl gap-3 px-4 pb-6 text-sm sm:flex sm:items-center sm:justify-between">
           <p className="opacity-80">All rights reserved @Aryan Motors.</p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="flex items-center gap-1">Developed with <Heart className="size-4 fill-destructive text-destructive" /> by aka_shekhar</span>
             <SocialRow links={devSocial} small />
           </div>
