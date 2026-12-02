@@ -77,7 +77,7 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --background: oklch(0.985 0.008 120);
   --foreground: oklch(0.2 0.03 150);
   --card: oklch(1 0 0);
@@ -162,5 +162,8 @@
 }
 
 @layer base {
-  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0.01em; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0; }
 }
+
+@layer base { .rounded-xl, .rounded-2xl { border-radius: var(--radius); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }

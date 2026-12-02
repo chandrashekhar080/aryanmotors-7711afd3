@@ -15,7 +15,7 @@ const schema = z.object({
   phone: z.string().trim().regex(/^[0-9+\s-]{10,15}$/, "Enter a valid mobile number"),
   email: z.string().trim().email("Enter a valid email").max(120).or(z.literal("")),
   address: z.string().trim().min(3, "Please enter your village / address").max(200),
-  interest: z.string().trim().max(120),
+  interest: z.string().trim().max(4000),
   message: z.string().trim().max(500),
 });
 
@@ -66,11 +66,11 @@ export function EnquiryDialog({ open, onOpenChange, mode, product, interest }: {
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="grid gap-3">
-          {[["name", "Name", "Your full name"], ["phone", "Mobile number", "10-digit mobile"], ["email", "Gmail / Email", "you@gmail.com"], ["address", "Village / Address", "Village, tehsil, district"]].map(([n, l, ph]) => (
+          {([["name", "Name", "Your full name"], ["phone", "Mobile number", "10-digit mobile"], ["email", "Gmail / Email", "you@gmail.com"], ["address", "Village / Address", "Village, tehsil, district"]] as const).map(([n, l, ph]) => (
             <div key={n} className="grid gap-1">
               <Label htmlFor={`f-${n}`}>{l}</Label>
               <Input id={`f-${n}`} name={n} placeholder={ph} />
-              {errors[n!] && <p className="text-xs text-destructive">{errors[n!]}</p>}
+              {errors[n] && <p className="text-xs text-destructive">{errors[n]}</p>}
             </div>
           ))}
           <div className="grid gap-1">

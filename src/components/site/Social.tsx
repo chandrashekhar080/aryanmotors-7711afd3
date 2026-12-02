@@ -1,8 +1,8 @@
 import { Facebook, Github, Instagram, Linkedin, MessageCircle, Youtube } from "lucide-react";
 
 export const dealerSocial = [
-  { label: "Facebook", href: "https://www.facebook.com/JohnDeerePunasa/", Icon: Facebook },
-  { label: "Instagram", href: "https://www.instagram.com/aryan_motors_johndeere/", Icon: Instagram },
+  { label: "Facebook", href: "https://www.facebook.com/aryanmotorsjohndeerekhandwa", Icon: Facebook },
+  { label: "Instagram", href: "https://www.instagram.com/aryanmotors_john_deere/", Icon: Instagram },
   { label: "WhatsApp", href: "https://wa.me/919977768488", Icon: MessageCircle },
   { label: "YouTube", href: "https://www.youtube.com/results?search_query=Aryan+Motors+John+Deere", Icon: Youtube },
 ];

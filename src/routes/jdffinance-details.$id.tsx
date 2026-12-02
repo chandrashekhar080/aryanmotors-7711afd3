@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { findProduct } from "@/lib/catalog";
+import { websiteQuery, productsFromRows } from "@/lib/content";
 import { DetailPage } from "@/components/site/DetailPage";
 
 export const Route = createFileRoute("/jdffinance-details/$id")({
-  loader: ({ params }) => {
-    const product = findProduct("finance", params.id);
+  loader: async ({ params, context }) => {
+    const data = await context.queryClient.ensureQueryData(websiteQuery);
+    const product = productsFromRows(data.products, "finance").find((p) => p.id === params.id);
     if (!product) throw notFound();
     return product;
   },

@@ -1,18 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Quote, Star } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-
-export const testimonialsQuery = {
-  queryKey: ["testimonials", "published"],
-  queryFn: async () => {
-    const { data, error } = await supabase.from("testimonials").select("id,name,place,product,message,rating,photo_url").eq("published", true).order("created_at", { ascending: false });
-    if (error) throw error;
-    return data;
-  },
-};
+import { websiteQuery } from "@/lib/content";
 
 export function Testimonials() {
-  const { data } = useQuery(testimonialsQuery);
+  const { data: website } = useSuspenseQuery(websiteQuery);
+  const data = website.testimonials;
   if (!data?.length) return null;
   return (
     <section className="bg-accent py-14">

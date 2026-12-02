@@ -14,6 +14,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      products: {
+        Row: {
+          id: string
+          kind: string
+          payload: NonNullable<Json>
+          published: boolean
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          kind: string
+          payload?: NonNullable<Json>
+          published?: boolean
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          kind?: string
+          payload?: NonNullable<Json>
+          published?: boolean
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       testimonials: {
         Row: {
           created_at: string
@@ -26,6 +54,7 @@ export type Database = {
           published: boolean
           rating: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -56,6 +85,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -65,6 +95,25 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      website_content: {
+        Row: {
+          id: string
+          payload: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          payload?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          payload?: NonNullable<Json>
+          updated_at?: string
         }
         Relationships: []
       }

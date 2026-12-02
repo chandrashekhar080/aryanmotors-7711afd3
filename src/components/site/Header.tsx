@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { imageUrl } from "@/lib/media";
 import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingCart, X } from "lucide-react";
@@ -34,7 +35,7 @@ export function Header() {
           <ShoppingCart className="size-5" />
           {count > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-deep text-xs font-bold text-deep-foreground">{count}</span>}
         </Link>
-        <button className="rounded-md p-2 lg:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
       </div>
       {open && (
         <nav className="grid border-t px-4 py-2 lg:hidden">

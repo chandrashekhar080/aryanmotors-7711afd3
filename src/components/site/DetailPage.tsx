@@ -1,8 +1,10 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { websiteQuery, productsFromRows } from "@/lib/content";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, ChevronLeft, ChevronRight, ShieldCheck, ShoppingCart, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { bookingAmount, catalog, formatINR, listRoute, type Product } from "@/lib/catalog";
+import { bookingAmount, formatINR, listRoute, type Product } from "@/lib/catalog";
 import { Price, useProductActions } from "./ProductCard";
 import { ProductSection } from "./ProductGrid";
 
@@ -11,7 +13,8 @@ export function DetailPage({ p }: { p: Product }) {
   const { setMode, addToCart, dialog } = useProductActions(p);
   const n = p.images.length;
   const canBuy = p.kind === "tractor" && p.price !== null && p.price > 0;
-  const related = catalog[p.kind].filter((x) => x.id !== p.id).slice(0, 4);
+  const { data } = useSuspenseQuery(websiteQuery);
+  const related = productsFromRows(data.products, p.kind).filter((x) => x.id !== p.id).slice(0, 4);
   return (
     <>
       <div className="mx-auto max-w-7xl px-4 py-8">
@@ -20,13 +23,13 @@ export function DetailPage({ p }: { p: Product }) {
           <div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
               <img src={p.images[i]} alt={`${p.name} photo ${i + 1}`} className="h-full w-full object-cover" />
-              <button aria-label="Previous photo" onClick={() => setI((i - 1 + n) % n)} className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2"><ChevronLeft /></button>
-              <button aria-label="Next photo" onClick={() => setI((i + 1) % n)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2"><ChevronRight /></button>
+              <Button variant="ghost" aria-label="Previous photo" onClick={() => setI((i - 1 + n) % n)} className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2"><ChevronLeft /></Button>
+              <Button variant="ghost" aria-label="Next photo" onClick={() => setI((i + 1) % n)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2"><ChevronRight /></Button>
               <span className="absolute bottom-3 right-3 rounded-full bg-deep px-3 py-1 text-xs text-deep-foreground">{i + 1} / {n}</span>
             </div>
             <div className="mt-3 grid grid-cols-5 gap-2">
               {p.images.map((src, k) => (
-                <button key={k} onClick={() => setI(k)} className={`aspect-square overflow-hidden rounded-lg border-2 ${k === i ? "border-primary" : "border-transparent"}`}><img src={src} alt="" loading="lazy" className="h-full w-full object-cover" /></button>
+                <Button variant="ghost" key={k} onClick={() => setI(k)} className={`aspect-square overflow-hidden rounded-lg border-2 ${k === i ? "border-primary" : "border-transparent"}`}><img src={src} alt="" loading="lazy" className="h-full w-full object-cover" /></Button>
               ))}
             </div>
           </div>

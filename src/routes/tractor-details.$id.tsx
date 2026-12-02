@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { findProduct } from "@/lib/catalog";
+import { websiteQuery, productsFromRows } from "@/lib/content";
 import { DetailPage } from "@/components/site/DetailPage";
 
 export const Route = createFileRoute("/tractor-details/$id")({
-  loader: ({ params }) => {
-    const product = findProduct("tractor", params.id);
+  loader: async ({ params, context }) => {
+    const data = await context.queryClient.ensureQueryData(websiteQuery);
+    const product = productsFromRows(data.products, "tractor").find((p) => p.id === params.id);
     if (!product) throw notFound();
     return product;
   },

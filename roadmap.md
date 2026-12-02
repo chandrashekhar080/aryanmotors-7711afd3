@@ -3,6 +3,9 @@
 - [ ] Preserve opening section and footer, add branches and gallery.
 - [ ] Secure testimonial admin management.
 - [ ] Verify pages and booking calculation.
-- [ ] Approved prices, specs, ten distinct model photos and branch contacts — awaiting owner content.
+- [ ] Use demo product data and placeholder photos; make products, branches, gallery and opening section editable.
+- [ ] Separately deployable admin and aryanmotors.in connection — deployment target pending.
 - [ ] Live Instagram posts and reels — awaiting Instagram connection.
-- [ ] Owner admin access — awaiting owner email/account.
+- [ ] Owner admin access — approve only verified adminaryanmotors@gmail.com.
+- [ ] Add confirmed branch addresses, hours, phones and corrected social links.
+- [ ] Configure admin-only deployment for admin.aryanmotors.in.

@@ -1,3 +1,4 @@
+import { adminOnly } from "@/lib/deployment";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -131,9 +132,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <CartProvider>
-        <Header />
+        {!adminOnly && <Header />}
         <main><Outlet /></main>
-        <Footer />
+        {!adminOnly && <Footer />}
         <Toaster richColors position="top-center" />
       </CartProvider>
     </QueryClientProvider>

@@ -1,12 +1,9 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { websiteQuery, resolveContent } from "@/lib/content";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CalendarCheck, ChevronLeft, ChevronRight, IndianRupee, MapPin, Tag } from "lucide-react";
-
-const slides = [
-  { eyebrow: "Madhya Pradesh farmers", title: "Built for the fields around us", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Farmer_from_Madhya_Pradesh_India_(1).jpg?width=1600" },
-  { eyebrow: "Khandwa district", title: "Reliable power for every season", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Ploughing_a_field.jpg?width=1600" },
-  { eyebrow: "Khargone district", title: "Support that reaches the farm", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Ploughing_a_paddy_field_with_oxen,_Umaria_district,_Madhya_Pradesh,_India.jpg?width=1600" },
-];
 
 const actions = [
   { title: "Book Tractor Demo", text: "Schedule a field visit or showroom demo with Aryan Motors.", Icon: CalendarCheck, to: "/tractors" },
@@ -16,20 +13,23 @@ const actions = [
 ] as const;
 
 export function Hero() {
+  const { data } = useSuspenseQuery(websiteQuery);
+  const slides = resolveContent(data.content).hero.slides;
   const [i, setI] = useState(0);
-  const s = slides[i] ?? slides[0]!;
+  const s = slides[i] ?? slides[0];
+  if (!s) return null;
   const go = (d: number) => setI((i + d + slides.length) % slides.length);
   return (
     <>
       <section className="mx-auto max-w-7xl px-4 pt-6">
-        <div className="relative h-[520px] overflow-hidden rounded-2xl bg-deep">
+        <div className="relative min-h-[520px] overflow-hidden bg-deep">
           {slides.map((sl, n) => (
             <img key={sl.src} src={sl.src} alt={sl.title} fetchPriority={n === 0 ? "high" : "auto"} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${n === i ? "opacity-60" : "opacity-0"}`} />
           ))}
           <div className="absolute inset-0 bg-linear-to-r from-deep via-deep/70 to-transparent" />
-          <div className="relative flex h-full max-w-2xl flex-col justify-center gap-5 px-8 text-deep-foreground md:px-16">
+          <div className="relative flex min-h-[520px] max-w-2xl flex-col justify-center gap-5 px-9 py-10 text-deep-foreground md:px-16">
             <span className="w-fit rounded-md bg-secondary px-3 py-1 text-sm font-semibold text-secondary-foreground">{s.eyebrow}</span>
-            <h1 className="text-5xl font-bold leading-[0.95] md:text-7xl">{s.title}</h1>
+            <h1 className="text-4xl font-bold leading-tight md:text-6xl">{s.title}</h1>
             <p className="text-lg opacity-90">Explore John Deere tractors, GreenSystem implements, genuine parts, finance guidance and service support from Aryan Motors.</p>
             <div className="flex flex-wrap gap-3">
               <Link to="/tractors" className="rounded-lg bg-secondary px-5 py-3 font-semibold text-secondary-foreground hover:bg-secondary/90">Explore tractors</Link>
@@ -37,10 +37,10 @@ export function Hero() {
               <Link to="/parts" className="rounded-lg border border-deep-foreground/40 px-5 py-3 font-semibold hover:bg-deep-foreground/10">Order spare parts</Link>
             </div>
           </div>
-          <button aria-label="Previous slide" onClick={() => go(-1)} className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-deep-foreground/15 p-2 text-deep-foreground hover:bg-deep-foreground/30"><ChevronLeft /></button>
-          <button aria-label="Next slide" onClick={() => go(1)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-deep-foreground/15 p-2 text-deep-foreground hover:bg-deep-foreground/30"><ChevronRight /></button>
+          <Button variant="ghost" size="icon" aria-label="Previous slide" onClick={() => go(-1)} className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-deep-foreground/15 p-2 text-deep-foreground hover:bg-deep-foreground/30"><ChevronLeft /></Button>
+          <Button variant="ghost" size="icon" aria-label="Next slide" onClick={() => go(1)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-deep-foreground/15 p-2 text-deep-foreground hover:bg-deep-foreground/30"><ChevronRight /></Button>
           <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
-            {slides.map((sl, n) => <button key={sl.src} aria-label={`Slide ${n + 1}`} onClick={() => setI(n)} className={`h-2 rounded-full transition-all ${n === i ? "w-8 bg-secondary" : "w-2 bg-deep-foreground/50"}`} />)}
+            {slides.map((sl, n) => <Button variant="ghost" size="icon" key={sl.src} aria-label={`Slide ${n + 1}`} onClick={() => setI(n)} className={`h-2 rounded-full transition-all ${n === i ? "w-8 bg-secondary" : "w-2 bg-deep-foreground/50"}`} />)}
           </div>
         </div>
       </section>

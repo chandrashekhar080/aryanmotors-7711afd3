@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Dealership architecture
+- Use public query loaders for database-backed website content; product payloads resolve against demo defaults until owners replace them.
+- Keep approved administrator roles in the protected role table; never automatically promote signups.
+- Keep editable products, branches, opening slides, gallery and testimonials shared between storefront and admin deployments.
+- Use image asset pointers for repository media; uploaded public media requires workspace permission for public storage.
+- WhatsApp booking is a customer-initiated payment request, not an online payment confirmation.
+- A separate admin build uses VITE_ADMIN_ONLY and the same Cloud configuration; domain binding alone must never be presented as separate deployment.

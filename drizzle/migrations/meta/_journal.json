@@ -15,6 +15,20 @@
       "when": 1796101679340,
       "tag": "0001_secure_admin_setup",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796202315252,
+      "tag": "0002_editable_dealership_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796202524259,
+      "tag": "0003_approved_owner_admin",
+      "breakpoints": true
     }
   ]
 }
