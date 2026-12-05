@@ -5,7 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { productSchema, contentSchemas, testimonialSchema } from "./content-schema";
 
-const requireAdmin = createMiddleware().middleware([requireSupabaseAuth]).server(async ({ context, next }) => {
+const requireAdmin = createMiddleware({ type: "function" }).middleware([requireSupabaseAuth]).server(async ({ context, next }) => {
   const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
   if (role.error || !role.data) throw new Error("Admin access needed");
   return next();
