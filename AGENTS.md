@@ -36,3 +36,5 @@ use the editor.
 - Use image asset pointers for repository media; uploaded public media requires workspace permission for public storage.
 - WhatsApp booking is a customer-initiated payment request, not an online payment confirmation.
 - A separate admin build uses VITE_ADMIN_ONLY and the same Cloud configuration; domain binding alone must never be presented as separate deployment.
+
+- Vercel hosting builds with NITRO_PRESET=vercel via vercel.json; never set a nitro preset in vite.config.ts, because Lovable publishing needs its own default.
