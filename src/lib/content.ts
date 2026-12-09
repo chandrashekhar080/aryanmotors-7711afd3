@@ -23,5 +23,6 @@ export function resolveContent(rows: {id:string;payload:Json}[]) {
   const branches = contentSchemas.branches.safeParse(payload("branches"));
   const hero = contentSchemas.hero.safeParse(payload("hero"));
   const gallery = contentSchemas.gallery.safeParse(payload("gallery"));
-  return { branches: branches.success ? branches.data : contentDefaults.branches, hero: hero.success ? hero.data : contentDefaults.hero, gallery: gallery.success ? gallery.data : contentDefaults.gallery };
+  const profile = contentSchemas.profile.safeParse(payload("profile"));
+  return { profile: profile.success ? profile.data : contentDefaults.profile, branches: branches.success ? branches.data : contentDefaults.branches, hero: hero.success ? hero.data : contentDefaults.hero, gallery: gallery.success ? gallery.data : contentDefaults.gallery };
 }

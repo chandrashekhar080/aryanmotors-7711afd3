@@ -27,8 +27,49 @@ function Field({ label, value, set, type = "text" }: { label: string; value: str
   const id = label.toLowerCase().replace(/[^a-z0-9]/g,"-");
   return <Label className="grid gap-1.5 text-sm"><span>{label}</span><Input id={id} type={type} value={value} onChange={(e)=>set(e.target.value)} /></Label>;
 }
-function ImageField({ label, value, set }: {label:string;value:string;set:(v:string)=>void}) {
-  return <div className="grid gap-2"><Field label={label} value={value} set={set} />{value && <img src={value} alt="Photo preview" className="h-20 max-w-full rounded-md object-contain" />}</div>;
+async function uploadMedia(file: File) {
+  const ext = (file.name.split(".").pop() ?? "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const r = await supabase.storage.from("site-media").upload(path, file, { contentType: file.type });
+  if (r.error) throw new Error(r.error.message);
+  return `/api/public/media/${path}`;
+}
+function ImageField({ label, value, set, video }: {label:string;value:string;set:(v:string)=>void;video?:boolean}) {
+  const [busy,setBusy]=useState(false);
+  const isImg = !video || /\.(jpe?g|png|webp|avif|gif)$/i.test(value) || value.startsWith("/__l5e/") || value.startsWith("/img/");
+  return <div className="grid gap-2"><Field label={label} value={value} set={set} />
+    <Label className="grid gap-1 text-xs text-muted-foreground">Or upload a file{busy&&" — uploading…"}<Input type="file" accept={video?"image/*,video/*":"image/*"} disabled={busy} onChange={async(e)=>{const f=e.target.files?.[0];if(!f)return;if(f.size>50*1024*1024){toast.error("File must be under 50 MB");return;}setBusy(true);try{set(await uploadMedia(f));toast.success("Uploaded — remember to save");}catch(err){toast.error(err instanceof Error?err.message:"Upload failed");}finally{setBusy(false);e.target.value="";}}}/></Label>
+    {value && (isImg ? <img src={value} alt="Preview" className="h-20 max-w-full rounded-md object-contain" /> : <video src={value} className="h-24 rounded-md" controls preload="metadata" />)}</div>;
+}
+type Profile = SiteContent["profile"];
+function ProfileEditor({initial,done}:{initial:Profile;done:()=>void}) {
+  const [p,setP]=useState(initial);
+  const save=useServerFn(saveContent);
+  const mutation=useMutation({mutationFn:save,onSuccess:()=>{toast.success("Profile saved");done();},onError:(e)=>toast.error(e.message)});
+  const f=(k: keyof Profile, label:string)=><Field label={label} value={String(p[k])} set={(v)=>setP({...p,[k]:v})}/>;
+  return <form className="grid gap-5" onSubmit={(e)=>{e.preventDefault();const r=contentSchemas.profile.safeParse(p);if(!r.success){toast.error(r.error.issues[0]?.message??"Check profile");return;}mutation.mutate({data:{id:"profile",payload:r.data}});}}>
+    <h2 className="text-2xl font-bold">Business profile</h2>
+    <div className="grid gap-4 md:grid-cols-2">{f("businessName","Business name")}{f("ownerName","Owner name")}{f("tagline","Tagline")}{f("address","Address")}{f("phone","Call number")}{f("email","Email")}{f("whatsapp","WhatsApp number (with 91)")}{f("website","Website link")}</div>
+    <Label className="grid gap-2">About<Textarea value={p.about} onChange={(e)=>setP({...p,about:e.target.value})} rows={4}/></Label>
+    <div className="grid gap-4 md:grid-cols-2"><ImageField label="Logo" value={p.logo} set={(v)=>setP({...p,logo:v})}/><ImageField label="Owner / profile photo" value={p.photo} set={(v)=>setP({...p,photo:v})}/></div>
+    <h3 className="text-xl font-bold">Social links</h3>
+    <div className="grid gap-4 md:grid-cols-3">{f("facebook","Facebook")}{f("instagram","Instagram")}{f("youtube","YouTube")}</div>
+    <h3 className="text-xl font-bold">Payment QR codes</h3>
+    {p.payments.map((pay,i)=>{const up=(v:Partial<typeof pay>)=>setP({...p,payments:p.payments.map((o,n)=>n===i?{...o,...v}:o)});return <div key={i} className="grid gap-3 rounded-xl border p-4 md:grid-cols-3"><Field label="Name label" value={pay.label} set={(v)=>up({label:v})}/><Field label="UPI ID (QR made automatically if no image)" value={pay.upi} set={(v)=>up({upi:v})}/><ImageField label="QR image" value={pay.qr} set={(v)=>up({qr:v})}/><Button type="button" variant="ghost" onClick={()=>setP({...p,payments:p.payments.filter((_,n)=>n!==i)})}><Trash2/>Remove</Button></div>;})}
+    <Button type="button" variant="outline" className="w-fit" onClick={()=>setP({...p,payments:[...p.payments,{label:"",upi:"",qr:""}]})}><Plus/>Add payment QR</Button>
+    <h3 className="text-xl font-bold">Videos & photos</h3>
+    {p.videos.map((v,i)=>{const up=(x:Partial<typeof v>)=>setP({...p,videos:p.videos.map((o,n)=>n===i?{...o,...x}:o)});return <div key={i} className="grid gap-3 rounded-xl border p-4 md:grid-cols-2"><Field label="Title" value={v.title} set={(t)=>up({title:t})}/><ImageField video label="Video or photo" value={v.src} set={(s)=>up({src:s})}/><Button type="button" variant="ghost" onClick={()=>setP({...p,videos:p.videos.filter((_,n)=>n!==i)})}><Trash2/>Remove</Button></div>;})}
+    <Button type="button" variant="outline" className="w-fit" onClick={()=>setP({...p,videos:[...p.videos,{title:"",src:""}]})}><Plus/>Add video / photo</Button>
+    <Button className="w-fit" disabled={mutation.isPending}><Save/>Save profile</Button>
+  </form>;
+}
+function Visitors() {
+  const count=async(since?:string)=>{let q=supabase.from("site_visits").select("id",{count:"exact",head:true});if(since)q=q.gte("created_at",since);const r=await q;if(r.error)throw r.error;return r.count??0;};
+  const q=useQuery({queryKey:["visits"],queryFn:async()=>{const day=new Date();day.setHours(0,0,0,0);const d7=new Date(Date.now()-7*864e5);const d30=new Date(Date.now()-30*864e5);const [today,week,month,total]=await Promise.all([count(day.toISOString()),count(d7.toISOString()),count(d30.toISOString()),count()]);return {today,week,month,total};}});
+  if(q.isPending)return <p>Loading…</p>;
+  if(q.error)return <p className="text-destructive">Visitor count could not load.</p>;
+  const items=[["Today",q.data.today],["Last 7 days",q.data.week],["Last 30 days",q.data.month],["All time",q.data.total]] as const;
+  return <div><h2 className="mb-2 text-2xl font-bold">Website visitors</h2><p className="mb-6 text-sm text-muted-foreground">Page views on the public website (admin pages not counted).</p><div className="grid gap-4 sm:grid-cols-4">{items.map(([l,n])=><div key={l} className="rounded-xl border bg-card p-5"><p className="text-sm text-muted-foreground">{l}</p><p className="text-4xl font-bold">{n.toLocaleString("en-IN")}</p></div>)}</div><Button variant="outline" className="mt-4" onClick={()=>void q.refetch()}>Refresh</Button></div>;
 }
 function Lines({label,value,set}: {label:string;value:string[];set:(v:string[])=>void}) {
   const [text,setText] = useState(value.join("\n"));
@@ -157,11 +198,12 @@ export function AdminPanel() {
   if(query.error||!query.data)return <section className="mx-auto max-w-md px-4 py-16"><h1 className="text-3xl font-bold">Admin access needed</h1><p className="my-4">Your account has not been approved to manage this website.</p><Button variant="outline" onClick={()=>supabase.auth.signOut()}>Sign out</Button></section>;
   const data=query.data;
   return <section className="mx-auto max-w-6xl px-4 py-10"><div className="mb-8 flex flex-wrap items-center justify-between gap-4"><div><p className="text-sm text-primary">Aryan Motors</p><h1 className="text-4xl font-bold">Website manager</h1></div><Button variant="outline" onClick={()=>{client.removeQueries({queryKey:["admin-content"]});void supabase.auth.signOut();}}>Sign out</Button></div>
-    <Tabs defaultValue="products"><TabsList className="mb-8 flex h-auto flex-wrap justify-start"><TabsTrigger value="products">Products</TabsTrigger><TabsTrigger value="branches">Branches</TabsTrigger><TabsTrigger value="hero">Opening slides</TabsTrigger><TabsTrigger value="gallery">Gallery</TabsTrigger><TabsTrigger value="testimonials">Testimonials</TabsTrigger></TabsList>
+    <Tabs defaultValue="products"><TabsList className="mb-8 flex h-auto flex-wrap justify-start"><TabsTrigger value="visitors">Visitors</TabsTrigger><TabsTrigger value="profile">Profile</TabsTrigger><TabsTrigger value="products">Products</TabsTrigger><TabsTrigger value="branches">Branches</TabsTrigger><TabsTrigger value="hero">Opening slides</TabsTrigger><TabsTrigger value="gallery">Gallery</TabsTrigger><TabsTrigger value="testimonials">Testimonials</TabsTrigger></TabsList>
       <TabsContent value="products">{edit?<><Button variant="ghost" onClick={()=>setEdit(null)}>← All products</Button><h2 className="mb-6 text-3xl font-bold">{resolveProduct(edit)?.name??"New product"}</h2><ProductEditor key={edit.id} row={edit} done={()=>void refresh()}/></>:<>
         <div className="mb-5 flex flex-wrap gap-3"><Select value={filter} onValueChange={(v)=>setFilter(v as Kind)}><SelectTrigger className="w-48"><SelectValue/></SelectTrigger><SelectContent>{kinds.map((k)=><SelectItem key={k} value={k}>{k}</SelectItem>)}</SelectContent></Select><Button onClick={()=>{const template=catalog[filter][0];if(template)setEdit({id:"new-product",kind:filter,payload:{...template,id:"new-product",name:"New product"},published:false,sort_order:100});}}><Plus/>New product</Button></div>
         <div className="divide-y border-y">{data.products.filter((r)=>r.kind===filter).map((row)=>{const p=resolveProduct(row);return <div key={row.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-4"><div className="min-w-0"><p className="font-semibold">{p?.name??row.id}</p><p className="text-xs text-muted-foreground">{row.published?"Published":"Hidden"} · {p?.badge}</p></div><div className="flex gap-2"><Button variant="outline" onClick={()=>setEdit(row)}>Edit</Button><Button variant="ghost" size="icon" aria-label={`Delete ${p?.name}`} onClick={()=>{if(window.confirm("Delete this product?"))deleteP.mutate({data:{id:row.id}});}}><Trash2/></Button></div></div>;})}</div>
       </>}</TabsContent>
+      <TabsContent value="visitors"><Visitors/></TabsContent><TabsContent value="profile"><ProfileEditor initial={resolveContent(data.content).profile} done={()=>void refresh()}/></TabsContent>
       {(["branches","hero","gallery"] as const).map((id)=><TabsContent key={id} value={id}><SiteEditor id={id} initial={resolveContent(data.content)} done={()=>void refresh()}/></TabsContent>)}
       <TabsContent value="testimonials">{testimonial?<><Button variant="ghost" onClick={()=>setTestimonial(null)}>← All reviews</Button><TestimonialEditor t={testimonial} done={()=>void refresh()}/></>:<><Button className="mb-5" onClick={()=>setTestimonial({name:"",place:"",product:"",message:"",rating:5,photo_url:"",published:true})}><Plus/>Add testimonial</Button><div className="divide-y">{data.testimonials.map((t)=><div key={t.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-4"><div><p className="font-semibold">{t.name} · {t.rating}★ · {t.published?"Published":"Hidden"}</p><p className="text-sm text-muted-foreground">{t.message}</p></div><div className="flex gap-2"><Button variant="outline" onClick={()=>setTestimonial(t)}>Edit</Button><Button variant="ghost" size="icon" aria-label={`Delete review by ${t.name}`} onClick={()=>{if(window.confirm("Delete this review?"))deleteT.mutate({data:{id:t.id}});}}><Trash2/></Button></div></div>)}</div></>}</TabsContent>
     </Tabs>

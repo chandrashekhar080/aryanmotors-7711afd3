@@ -7,6 +7,7 @@ import { ProductSection } from "@/components/site/ProductGrid";
 import { BranchesSection } from "@/components/site/Branches";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Gallery } from "@/components/site/Gallery";
+import { ConnectSection } from "@/components/site/Connect";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Aryan Motors | John Deere Tractor Dealer in Punasa & Khandwa" }, { name: "description", content: "Buy John Deere tractors, GreenSystem implements, genuine parts, service and finance from Aryan Motors." }, { property: "og:title", content: "Aryan Motors | John Deere Tractor Dealer in Punasa & Khandwa" }, { property: "og:description", content: "Buy John Deere tractors, GreenSystem implements, genuine parts, service and finance from Aryan Motors." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -28,6 +29,7 @@ function Index() {
       <BranchesSection />
       <Testimonials />
       <Gallery />
+      <ConnectSection />
     </>
   );
 }

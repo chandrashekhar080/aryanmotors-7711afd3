@@ -16,6 +16,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { FloatingContact } from "@/components/site/Connect";
+import { VisitTracker } from "@/components/site/VisitTracker";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -135,6 +137,7 @@ function RootComponent() {
         {!adminOnly && <Header />}
         <main><Outlet /></main>
         {!adminOnly && <Footer />}
+        {!adminOnly && <><FloatingContact /><VisitTracker /></>}
         <Toaster richColors position="top-center" />
       </CartProvider>
     </QueryClientProvider>

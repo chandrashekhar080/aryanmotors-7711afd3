@@ -29,6 +29,20 @@
       "when": 1796202524259,
       "tag": "0003_approved_owner_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796808208339,
+      "tag": "0004_site_visits",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796808243424,
+      "tag": "0005_site_media_read",
+      "breakpoints": true
     }
   ]
 }
