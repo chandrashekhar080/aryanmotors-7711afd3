@@ -33,6 +33,11 @@ use the editor.
 - Use public query loaders for database-backed website content; product payloads resolve against demo defaults until owners replace them.
 - Keep approved administrator roles in the protected role table; never automatically promote signups.
 - Keep editable products, branches, opening slides, gallery and testimonials shared between storefront and admin deployments.
-- Use image asset pointers for repository media; uploaded public media requires workspace permission for public storage.
+- Use image asset pointers for repository media; admin uploads go to site-media with admin write policies and public read access through the media endpoint so both deployments can show them.
 - WhatsApp booking is a customer-initiated payment request, not an online payment confirmation.
 - A separate admin build uses VITE_ADMIN_ONLY and the same Cloud configuration; domain binding alone must never be presented as separate deployment.
+
+- Vercel hosting builds with NITRO_PRESET=vercel via vercel.json; never set a nitro preset in vite.config.ts, because Lovable publishing needs its own default.
+
+- Store the public business profile with website_content so contact links, social QR codes and payment labels stay shared across both deployments; never display a made-up payment destination.
+- site_visits counts public page views without storing visitor contact data; only verified admins can read counts.

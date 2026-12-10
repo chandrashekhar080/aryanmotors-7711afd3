@@ -2,16 +2,18 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { websiteQuery, resolveContent } from "@/lib/content";
 import { Instagram, Play } from "lucide-react";
 
-const IG = "https://www.instagram.com/aryanmotors_john_deere/";
+
 
 export function Gallery() {
   const { data } = useSuspenseQuery(websiteQuery);
-  const posts = resolveContent(data.content).gallery.posts;
+  const content = resolveContent(data.content);
+  const posts = content.gallery.posts;
+  const IG = content.profile.instagram;
   return (
     <section className="mx-auto max-w-7xl px-4 py-14">
       <div className="mb-8 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div><p className="text-sm font-semibold uppercase tracking-widest text-primary">Photo gallery</p><h2 className="text-4xl font-bold">Photos & reels</h2></div>
-        <a href={IG} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground"><Instagram className="size-4" />@aryanmotors_john_deere</a>
+        {IG && <a href={IG} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground"><Instagram className="size-4" />Instagram</a>}
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {posts.map((p, n) => (

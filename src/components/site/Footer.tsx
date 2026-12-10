@@ -6,17 +6,20 @@ import { useQuery } from "@tanstack/react-query";
 import { websiteQuery, resolveContent } from "@/lib/content";
 import { navLinks } from "./Header";
 import { SocialRow, dealerSocial, devSocial } from "./Social";
+import { useProfile } from "./Connect";
 
 export function Footer() {
   const { data } = useQuery(websiteQuery);
   const firms = data ? resolveContent(data.content).branches.firms : defaultFirms;
+  const p = useProfile();
+  const social = dealerSocial.map((l) => ({ ...l, href: (l.label === "Facebook" ? p.facebook : l.label === "Instagram" ? p.instagram : l.label === "YouTube" ? p.youtube : p.whatsapp ? `https://wa.me/${p.whatsapp}` : "") })).filter((l) => Boolean(l.href));
   return (
     <footer className="mt-10 bg-deep text-deep-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
         <div className="space-y-4">
-          <img src={imageUrl("/img/aryan-logo.png")} alt="Aryan Group logo" className="h-14 w-auto rounded bg-background p-1" />
+          <img src={p.logo || imageUrl("/img/aryan-logo.png")} alt="Aryan Group logo" className="h-14 w-auto rounded bg-background p-1" />
           <p className="text-sm opacity-80">Rajendra Yadav presents Aryan Motors — your local John Deere dealership for tractors, implements, genuine parts, service and finance.</p>
-          <SocialRow links={dealerSocial} />
+          <SocialRow links={social} />
         </div>
         <div>
           <h3 className="mb-3 text-lg font-bold text-secondary">Pages</h3>

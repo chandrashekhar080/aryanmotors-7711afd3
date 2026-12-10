@@ -5,7 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { productSchema, contentSchemas, testimonialSchema } from "./content-schema";
 
-const requireAdmin = createMiddleware().middleware([requireSupabaseAuth]).server(async ({ context, next }) => {
+const requireAdmin = createMiddleware({ type: "function" }).middleware([requireSupabaseAuth]).server(async ({ context, next }) => {
   const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
   if (role.error || !role.data) throw new Error("Admin access needed");
   return next();
@@ -49,7 +49,7 @@ export const removeProduct = createServerFn({ method: "POST" }).middleware([requ
   .inputValidator((input) => z.object({ id: z.string().max(80) }).parse(input))
   .handler(async ({ data, context }) => { const r = await context.supabase.from("products").delete().eq("id", data.id); if(r.error) throw new Error(r.error.message); return {ok:true}; });
 export const saveContent = createServerFn({ method: "POST" }).middleware([requireAdmin])
-  .inputValidator((input) => { const d = z.object({ id: z.enum(["branches","hero","gallery"]), payload: z.unknown() }).parse(input); return { id: d.id, payload: contentSchemas[d.id].parse(d.payload) }; })
+  .inputValidator((input) => { const d = z.object({ id: z.enum(["branches","hero","gallery","profile"]), payload: z.unknown() }).parse(input); return { id: d.id, payload: contentSchemas[d.id].parse(d.payload) }; })
   .handler(async ({ data, context }) => { const r = await context.supabase.from("website_content").upsert({ id: data.id, payload: data.payload as unknown as NonNullable<Json>, updated_at: new Date().toISOString() }); if(r.error) throw new Error(r.error.message); return {ok:true}; });
 export const saveTestimonial = createServerFn({ method: "POST" }).middleware([requireAdmin])
   .inputValidator((input) => z.object({ id: z.string().uuid().optional(), testimonial: testimonialSchema }).parse(input))
