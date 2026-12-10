@@ -9,7 +9,7 @@ import { Testimonials } from "@/components/site/Testimonials";
 import { Gallery } from "@/components/site/Gallery";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Aryan Motors | John Deere Tractor Dealer in Punasa & Khandwa" }, { name: "description", content: "Buy John Deere tractors, GreenSystem implements, genuine parts, service and finance from Aryan Motors." }, { property: "og:title", content: "Aryan Motors | John Deere Tractor Dealer in Punasa & Khandwa" }, { property: "og:description", content: "Buy John Deere tractors, GreenSystem implements, genuine parts, service and finance from Aryan Motors." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "Aryan Motors | John Deere Tractor Dealer, Service, Parts and Impliments" }, { name: "description", content: "Buy John Deere tractors, GreenSystem implements, genuine parts, service and finance from Aryan Motors." }, { property: "og:title", content: "Aryan Motors | John Deere Tractor Dealer Khandwa" }, { property: "og:description", content: "Buy John Deere tractors, GreenSystem implements, genuine parts, service and finance from Aryan Motors." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   beforeLoad: () => { if (adminOnly) throw redirect({ to: "/admin" }); },
   loader: ({ context }) => context.queryClient.ensureQueryData(websiteQuery),
   component: Index,
