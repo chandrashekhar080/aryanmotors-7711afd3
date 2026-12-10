@@ -11,7 +11,7 @@ export const defaultProfile = {
   logo: imageUrl("/img/aryan-logo.png"), photo: "", phone: "+91 88179 69140", email: "adminaryanmotors@gmail.com", whatsapp: "919977768488",
   address: "Khandwa Rd, Sanjay Nagar, Khandwa, Madhya Pradesh 450001", website: "https://aryanmotors.in",
   facebook: "https://www.facebook.com/aryanmotorsjohndeerekhandwa", instagram: "https://www.instagram.com/aryanmotors_john_deere/", youtube: "https://www.youtube.com/results?search_query=Aryan+Motors+John+Deere",
-  payments: [{ label: "Aryan Motors (demo — replace with real UPI)", upi: "aryanmotors@upi", qr: "" }],
+  payments: [] as { label: string; upi: string; qr: string }[],
   videos: [] as { title: string; src: string }[],
 };
 export const contentDefaults = { branches: { firms }, hero: { slides: defaultSlides }, gallery: { posts: defaultGallery }, profile: defaultProfile };

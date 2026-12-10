@@ -5,7 +5,7 @@ import { contentDefaults } from "./content-defaults";
 import { contentSchemas, productSchema } from "./content-schema";
 import type { Json } from "@/integrations/supabase/types";
 
-export const websiteQuery = queryOptions({ queryKey: ["website-content"], queryFn: () => readWebsite(), staleTime: 0 });
+export const websiteQuery = queryOptions({ queryKey: ["website-content"], queryFn: () => readWebsite(), staleTime: 30_000, refetchOnWindowFocus: false });
 export const adminQuery = queryOptions({ queryKey: ["admin-content"], queryFn: () => readAdmin(), staleTime: 0 });
 export type ProductRow = { id: string; kind: string; payload: Json; published: boolean; sort_order: number };
 export function resolveProduct(row: ProductRow): Product | null {

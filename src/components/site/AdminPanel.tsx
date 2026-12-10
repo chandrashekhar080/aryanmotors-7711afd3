@@ -38,7 +38,7 @@ function ImageField({ label, value, set, video }: {label:string;value:string;set
   const [busy,setBusy]=useState(false);
   const isImg = !video || /\.(jpe?g|png|webp|avif|gif)$/i.test(value) || value.startsWith("/__l5e/") || value.startsWith("/img/");
   return <div className="grid gap-2"><Field label={label} value={value} set={set} />
-    <Label className="grid gap-1 text-xs text-muted-foreground">Or upload a file{busy&&" — uploading…"}<Input type="file" accept={video?"image/*,video/*":"image/*"} disabled={busy} onChange={async(e)=>{const f=e.target.files?.[0];if(!f)return;if(f.size>50*1024*1024){toast.error("File must be under 50 MB");return;}setBusy(true);try{set(await uploadMedia(f));toast.success("Uploaded — remember to save");}catch(err){toast.error(err instanceof Error?err.message:"Upload failed");}finally{setBusy(false);e.target.value="";}}}/></Label>
+    <Label className="grid gap-1 text-xs text-muted-foreground">Or upload a file{busy&&" — uploading…"}<Input type="file" accept={video?"image/*,video/*":"image/*"} disabled={busy} onChange={async(e)=>{const input=e.currentTarget;const f=input.files?.[0];if(!f)return;if(f.size>50*1024*1024){toast.error("File must be under 50 MB");return;}setBusy(true);try{set(await uploadMedia(f));toast.success("Uploaded — remember to save");}catch(err){toast.error(err instanceof Error?err.message:"Upload failed");}finally{setBusy(false);input.value="";}}}/></Label>
     {value && (isImg ? <img src={value} alt="Preview" className="h-20 max-w-full rounded-md object-contain" /> : <video src={value} className="h-24 rounded-md" controls preload="metadata" />)}</div>;
 }
 type Profile = SiteContent["profile"];
