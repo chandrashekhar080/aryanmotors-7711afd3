@@ -26,7 +26,7 @@ export function Footer() {
           <ul className="grid gap-2 text-sm">
             {navLinks.map((l) => <li key={l.to}><Link to={l.to} className="opacity-80 hover:opacity-100">{l.label}</Link></li>)}
             <li><Link to="/cart" className="opacity-80 hover:opacity-100">Cart</Link></li>
-            <li><Link to="/admin" className="opacity-80 hover:opacity-100">Admin</Link></li>
+            {/* <li><Link to="/admin" className="opacity-80 hover:opacity-100">Admin</Link></li> */}
           </ul>
         </div>
         {firms.slice(0, 2).map((f) => (
