@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="mt-10 bg-deep text-deep-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
         <div className="space-y-4">
-          <img src={p.logo || imageUrl("/public/aryan-logo-dark.jpeg")} alt="Aryan Group logo" className="h-14 w-auto rounded bg-background p-1" />
+          <img src={p.logo || imageUrl("/aryan-logo-dark.jpeg")} alt="Aryan Group logo" className="h-14 w-auto rounded bg-background p-1" />
           <p className="text-sm opacity-80">Rajendra Yadav presents Aryan Motors — your local John Deere dealership for tractors, implements, genuine parts, service and finance.</p>
           <SocialRow links={social} />
         </div>
